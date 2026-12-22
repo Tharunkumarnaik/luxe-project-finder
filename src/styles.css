@@ -735,3 +735,18 @@ html { scroll-behavior:smooth; scroll-padding-top:110px; }
 .quiz-option[aria-pressed="true"], .quiz-option[data-state="on"] { background: var(--foreground); color: var(--background); }
 input, textarea, select, [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"] { border-radius: 14px !important; }
 .btn, [data-slot="button"] { border-radius: 999px; }
+
+/* Homepage expertise: a balanced editorial catalogue, not a featured bento layout. */
+.service-grid-editorial { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.service-grid-editorial > .service-card:nth-child(n) { grid-column: auto; display: flex; flex-direction: column; }
+.service-grid-editorial > .service-card:nth-child(n) .image-frame { aspect-ratio: 1.5; }
+.service-grid-editorial .service-card-content { flex: 1; min-height: 108px; padding: 20px; align-items: center; }
+.service-grid-editorial .card-number { display: block; }
+@media (max-width: 1023px) {
+  .service-grid-editorial { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+}
+@media (max-width: 767px) {
+  .service-grid-editorial { grid-template-columns: 1fr; gap: 20px; }
+  .service-grid-editorial .service-card-content { grid-template-columns: auto minmax(0, 1fr) auto; min-height: 94px; padding: 18px; }
+  .service-grid-editorial > .service-card:nth-child(n) .image-frame { aspect-ratio: 1.65; }
+}

@@ -32,7 +32,7 @@ export function FeatureCarousel() {
         onClickCapture={e => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); } }}
       >
         {cards.map((s, i) => (
-          <article key={s.slug} className={i % 2 ? 'fc-card dark' : 'fc-card'}>
+          <article key={s.slug} className="fc-card">
             <span className="fc-cat">{s.title}</span>
             <h3>{s.short}</h3>
             <img src={s.image} alt={`${s.title} — illustrative design inspiration`} loading="lazy" draggable={false} />

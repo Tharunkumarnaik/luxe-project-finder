@@ -36,11 +36,33 @@ export function Header() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
-          <span className="header-side" aria-hidden="true" />
           <Link to="/" className="brand" aria-label="Architectique Interiors home">
             <span className="logo-symbol"><img src={logo.url} alt="Architectique Interiors" /></span>
           </Link>
-          <Link to="/contact" className="header-quote">Get a Quote <ArrowUpRight size={13} /></Link>
+          <nav className="header-nav" aria-label="Primary navigation">
+            {navigation.map(([label, to]) => (
+              <Link
+                key={to}
+                to={to}
+                activeOptions={{ exact: to === '/' }}
+                activeProps={{ className: 'active' }}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <Link to="/contact" className="header-quote">Get a Quote <ArrowUpRight size={13} /></Link>
+            <button
+              type="button"
+              className="header-menu-toggle"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              <Menu size={19} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -91,21 +113,6 @@ export function Header() {
         </button>
       </div>
 
-      <nav className="float-nav" aria-label="Primary navigation">
-        <Link to="/" className="float-brand" aria-label="Architectique Interiors home">
-          <img src={logo.url} alt="" />
-        </Link>
-        <Link to="/" className="float-home" activeOptions={{ exact: true }} activeProps={{ className: 'active' }}>Home</Link>
-        <button
-          type="button"
-          className={open ? 'float-toggle open' : 'float-toggle'}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <span /><span />
-        </button>
-      </nav>
     </>
   );
 }
